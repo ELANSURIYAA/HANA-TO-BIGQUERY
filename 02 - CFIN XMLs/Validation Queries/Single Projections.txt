@@ -1,0 +1,31 @@
+Single Projections
+SKF_FORECAST
+select count(*), count(distinct("STRNUM")),sum("_BIC_ZIO_SKFQ_1") AS "_BIC_ZIO_SKFQ_1",
+	 sum("_BIC_ZIO_SKFQ") AS "_BIC_ZIO_SKFQ"  FROM "_SYS_BIC"."CVS_FRIP.Composite.FI/CV_COMP_SKF_FORECAST" ('PLACEHOLDER' = ('$$IP_VERSION$$',
+	 '10_OCT'),
+	 'PLACEHOLDER' = ('$$IP_WEEK_ENDING_TO$$',
+	 '202650'),
+	 'PLACEHOLDER' = ('$$IP_WEEK_ENDING_FROM$$',
+	 '202650')) 
+
+
+RX_BUDGET
+select count(*),count(distinct("STRNUM")),sum("_B631_S_AMOUNT") AS "_B631_S_AMOUNT"
+FROM "_SYS_BIC"."CVS_FRIP.Composite.FI/CV_COMP_FIN_BUDGET_STATIC" ('PLACEHOLDER' = ('$$IP_VERSION$$',
+	 'LEDGER_BUD'),
+	 'PLACEHOLDER' = ('$$IP_WEEK_ENDING_TO$$',
+	 '202650'),
+	 'PLACEHOLDER' = ('$$IP_WEEK_ENDING_FROM$$',
+	 '202650')) 
+
+
+FORECAST_STATIC
+select count(*),count(distinct("STRNUM")), "CAL_DATA_CATEGORY2",
+ sum("FIN_FCST_AMOUNT") AS "FIN_FCST_AMOUNT",
+	 sum("SKF_FCST_QTY") AS "SKF_FCST_QTY",
+	 sum("SBT") AS "SBT",
+	 sum("SKF_MJE_QTY") AS "SKF_MJE_QTY",
+	 sum("CAL_FS_SALES_MJE") AS "CAL_FS_SALES_MJE",
+	 sum("CAL_RX_SALES_MJE") AS "CAL_RX_SALES_MJE" 
+FROM "_SYS_BIC"."CVS_FRIP.Composite.FI/CV_COMP_FORECAST_MJE_STATIC" 
+group by "CAL_DATA_CATEGORY2" 

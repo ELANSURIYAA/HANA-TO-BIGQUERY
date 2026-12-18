@@ -1,0 +1,306 @@
+Validation Queries Source
+HANA
+SELECT *
+FROM (
+    SELECT 'AZSRP_DS041_VT_S4' AS "SOURCE_TABLE",
+           "_BIC_ZIO_SWEEK",
+           COUNT(*)                       AS "CNT",
+           SUM("_B631_S_AMOUNT")          AS "_B631_S_AMOUNT",
+           SUM("_BIC_ZIO_AMT")            AS "_BIC_ZIO_AMT",
+           CAST(NULL AS DECIMAL(30,3))    AS "_BIC_ZIO_SKFQ",
+           CAST(NULL AS DECIMAL(30,3))    AS "_BIC_ZIO_D1SKQ",
+           CAST(NULL AS DECIMAL(30,3))    AS "_BIC_ZIO_D2SKQ",
+           CAST(NULL AS DECIMAL(30,3))    AS "_BIC_ZIO_D3SKQ",
+           CAST(NULL AS DECIMAL(30,3))    AS "_BIC_ZIO_D4SKQ",
+           CAST(NULL AS DECIMAL(30,3))    AS "_BIC_ZIO_D5SKQ",
+           CAST(NULL AS DECIMAL(30,3))    AS "_BIC_ZIO_D6SKQ",
+           CAST(NULL AS DECIMAL(30,3))    AS "_BIC_ZIO_D7SKQ",
+           CAST(NULL AS DECIMAL(30,3))    AS "_BIC_ZIO_D1AMT",
+           CAST(NULL AS DECIMAL(30,3))    AS "_BIC_ZIO_D2AMT",
+           CAST(NULL AS DECIMAL(30,3))    AS "_BIC_ZIO_D3AMT",
+           CAST(NULL AS DECIMAL(30,3))    AS "_BIC_ZIO_D4AMT",
+           CAST(NULL AS DECIMAL(30,3))    AS "_BIC_ZIO_D5AMT",
+           CAST(NULL AS DECIMAL(30,3))    AS "_BIC_ZIO_D6AMT",
+           CAST(NULL AS DECIMAL(30,3))    AS "_BIC_ZIO_D7AMT"
+    FROM "CVS_FRIP"."AZSRP_DS041_VT_S4"
+    WHERE "MANDT" IN ('110', '200')
+    GROUP BY "_BIC_ZIO_SWEEK"
+
+    UNION ALL
+
+    SELECT 'AZSRP_DS052_VT_S4',
+           "_BIC_ZIO_SWEEK",
+           COUNT(*),
+           SUM("_B631_S_AMOUNT"),
+           SUM("_BIC_ZIO_AMT"),
+           CAST(NULL AS DECIMAL(30,3)),
+           CAST(NULL AS DECIMAL(30,3)),
+           CAST(NULL AS DECIMAL(30,3)),
+           CAST(NULL AS DECIMAL(30,3)),
+           CAST(NULL AS DECIMAL(30,3)),
+           CAST(NULL AS DECIMAL(30,3)),
+           CAST(NULL AS DECIMAL(30,3)),
+           CAST(NULL AS DECIMAL(30,3)),
+           CAST(NULL AS DECIMAL(30,3)),
+           CAST(NULL AS DECIMAL(30,3)),
+           CAST(NULL AS DECIMAL(30,3)),
+           CAST(NULL AS DECIMAL(30,3)),
+           CAST(NULL AS DECIMAL(30,3)),
+           CAST(NULL AS DECIMAL(30,3)),
+           CAST(NULL AS DECIMAL(30,3))
+    FROM "CVS_FRIP"."AZSRP_DS052_VT_S4"
+    WHERE "MANDT" IN ('110', '200')
+    GROUP BY "_BIC_ZIO_SWEEK"
+
+    UNION ALL
+
+    SELECT 'AZSRP_DS112_VT_S4',
+           "_BIC_ZIO_SWEEK",
+           COUNT(*),
+           CAST(NULL AS DECIMAL(30,3)),
+           CAST(NULL AS DECIMAL(30,3)),
+           SUM("_BIC_ZIO_SKFQ"),
+           SUM("_BIC_ZIO_D1SKQ"),
+           SUM("_BIC_ZIO_D2SKQ"),
+           SUM("_BIC_ZIO_D3SKQ"),
+           SUM("_BIC_ZIO_D4SKQ"),
+           SUM("_BIC_ZIO_D5SKQ"),
+           SUM("_BIC_ZIO_D6SKQ"),
+           SUM("_BIC_ZIO_D7SKQ"),
+           CAST(NULL AS DECIMAL(30,3)),
+           CAST(NULL AS DECIMAL(30,3)),
+           CAST(NULL AS DECIMAL(30,3)),
+           CAST(NULL AS DECIMAL(30,3)),
+           CAST(NULL AS DECIMAL(30,3)),
+           CAST(NULL AS DECIMAL(30,3)),
+           CAST(NULL AS DECIMAL(30,3))
+    FROM "CVS_FRIP"."AZSRP_DS112_VT_S4"
+    WHERE "MANDT" IN ('110', '200')
+    GROUP BY "_BIC_ZIO_SWEEK"
+
+    UNION ALL
+
+    SELECT 'AZSRP_DS072_VT_S4',
+           "_BIC_ZIO_SWEEK",
+           COUNT(*),
+           SUM("_B631_S_AMOUNT"),
+           CAST(NULL AS DECIMAL(30,3)),
+           CAST(NULL AS DECIMAL(30,3)),
+           CAST(NULL AS DECIMAL(30,3)),
+           CAST(NULL AS DECIMAL(30,3)),
+           CAST(NULL AS DECIMAL(30,3)),
+           CAST(NULL AS DECIMAL(30,3)),
+           CAST(NULL AS DECIMAL(30,3)),
+           CAST(NULL AS DECIMAL(30,3)),
+           CAST(NULL AS DECIMAL(30,3)),
+           SUM("_BIC_ZIO_D1AMT"),
+           SUM("_BIC_ZIO_D2AMT"),
+           SUM("_BIC_ZIO_D3AMT"),
+           SUM("_BIC_ZIO_D4AMT"),
+           SUM("_BIC_ZIO_D5AMT"),
+           SUM("_BIC_ZIO_D6AMT"),
+           SUM("_BIC_ZIO_D7AMT")
+    FROM "CVS_FRIP"."AZSRP_DS072_VT_S4"
+    WHERE "MANDT" IN ('110', '200')
+    GROUP BY "_BIC_ZIO_SWEEK"
+
+    UNION ALL
+
+    SELECT 'AZSRP_DS092_VT_S4',
+           "_BIC_ZIO_SWEEK",
+           COUNT(*),
+           CAST(NULL AS DECIMAL(30,3)),
+           CAST(NULL AS DECIMAL(30,3)),
+           SUM("_BIC_ZIO_SKFQ"),
+           CAST(NULL AS DECIMAL(30,3)),
+           CAST(NULL AS DECIMAL(30,3)),
+           CAST(NULL AS DECIMAL(30,3)),
+           CAST(NULL AS DECIMAL(30,3)),
+           CAST(NULL AS DECIMAL(30,3)),
+           CAST(NULL AS DECIMAL(30,3)),
+           CAST(NULL AS DECIMAL(30,3)),
+           CAST(NULL AS DECIMAL(30,3)),
+           CAST(NULL AS DECIMAL(30,3)),
+           CAST(NULL AS DECIMAL(30,3)),
+           CAST(NULL AS DECIMAL(30,3)),
+           CAST(NULL AS DECIMAL(30,3)),
+           CAST(NULL AS DECIMAL(30,3)),
+           CAST(NULL AS DECIMAL(30,3))
+    FROM "CVS_FRIP"."AZSRP_DS092_VT_S4"
+    WHERE "MANDT" IN ('110', '200')
+    GROUP BY "_BIC_ZIO_SWEEK"
+
+    UNION ALL
+
+    SELECT 'AZSRP_DS031_VT_S4',
+           "_BIC_ZIO_SWEEK",
+           COUNT(*),
+           CAST(NULL AS DECIMAL(30,3)),
+           CAST(NULL AS DECIMAL(30,3)),
+           SUM("_BIC_ZIO_SKFQ"),
+           CAST(NULL AS DECIMAL(30,3)),
+           CAST(NULL AS DECIMAL(30,3)),
+           CAST(NULL AS DECIMAL(30,3)),
+           CAST(NULL AS DECIMAL(30,3)),
+           CAST(NULL AS DECIMAL(30,3)),
+           CAST(NULL AS DECIMAL(30,3)),
+           CAST(NULL AS DECIMAL(30,3)),
+           CAST(NULL AS DECIMAL(30,3)),
+           CAST(NULL AS DECIMAL(30,3)),
+           CAST(NULL AS DECIMAL(30,3)),
+           CAST(NULL AS DECIMAL(30,3)),
+           CAST(NULL AS DECIMAL(30,3)),
+           CAST(NULL AS DECIMAL(30,3)),
+           CAST(NULL AS DECIMAL(30,3))
+    FROM "CVS_FRIP"."AZSRP_DS031_VT_S4"
+    WHERE "MANDT" IN ('110', '200')
+    GROUP BY "_BIC_ZIO_SWEEK"
+) T
+WHERE T."_BIC_ZIO_SWEEK" = '202650'      -- single week
+-- WHERE T."_BIC_ZIO_SWEEK" BETWEEN '202646' AND '202652'   -- or a range
+-- AND T."SOURCE_TABLE" = 'AZSRP_DS041_VT_S4'               -- optional: one table only
+ORDER BY T."SOURCE_TABLE", T."_BIC_ZIO_SWEEK";
+
+
+
+GCP
+WITH agg AS (
+    SELECT 'AZSRP_DS041_VT_S4' AS source_table,
+           bic_zio_sweek,
+           COUNT(*)                  AS cnt,
+           SUM(b631_s_amount)        AS b631_s_amount,
+           SUM(bic_zio_amt)          AS bic_zio_amt,
+           CAST(NULL AS NUMERIC)     AS bic_zio_skfq,
+           CAST(NULL AS NUMERIC)     AS bic_zio_d1skq,
+           CAST(NULL AS NUMERIC)     AS bic_zio_d2skq,
+           CAST(NULL AS NUMERIC)     AS bic_zio_d3skq,
+           CAST(NULL AS NUMERIC)     AS bic_zio_d4skq,
+           CAST(NULL AS NUMERIC)     AS bic_zio_d5skq,
+           CAST(NULL AS NUMERIC)     AS bic_zio_d6skq,
+           CAST(NULL AS NUMERIC)     AS bic_zio_d7skq,
+           CAST(NULL AS NUMERIC)     AS bic_zio_d1amt,
+           CAST(NULL AS NUMERIC)     AS bic_zio_d2amt,
+           CAST(NULL AS NUMERIC)     AS bic_zio_d3amt,
+           CAST(NULL AS NUMERIC)     AS bic_zio_d4amt,
+           CAST(NULL AS NUMERIC)     AS bic_zio_d5amt,
+           CAST(NULL AS NUMERIC)     AS bic_zio_d6amt,
+           CAST(NULL AS NUMERIC)     AS bic_zio_d7amt
+    FROM `edp-prod-finstorage.edp_saps4_shared_cnsv.v_bic_azsrp_ds041`
+    WHERE mandt IN ('110', '200')
+    GROUP BY bic_zio_sweek
+
+    UNION ALL
+
+    SELECT 'AZSRP_DS052_VT_S4',
+           bic_zio_sweek,
+           COUNT(*),
+           SUM(b631_s_amount),
+           SUM(bic_zio_amt),
+           CAST(NULL AS NUMERIC), CAST(NULL AS NUMERIC), CAST(NULL AS NUMERIC), CAST(NULL AS NUMERIC),
+           CAST(NULL AS NUMERIC), CAST(NULL AS NUMERIC), CAST(NULL AS NUMERIC), CAST(NULL AS NUMERIC),
+           CAST(NULL AS NUMERIC), CAST(NULL AS NUMERIC), CAST(NULL AS NUMERIC), CAST(NULL AS NUMERIC),
+           CAST(NULL AS NUMERIC), CAST(NULL AS NUMERIC), CAST(NULL AS NUMERIC)
+    FROM `edp-prod-finstorage.edp_saps4_shared_cnsv.v_bic_azsrp_ds201`
+    WHERE mandt IN ('110', '200')
+    GROUP BY bic_zio_sweek
+
+    UNION ALL
+
+    SELECT 'AZSRP_DS112_VT_S4',
+           bic_zio_sweek,
+           COUNT(*),
+           CAST(NULL AS NUMERIC),
+           CAST(NULL AS NUMERIC),
+           SUM(bic_zio_skfq),
+           SUM(bic_zio_d1skq),
+           SUM(bic_zio_d2skq),
+           SUM(bic_zio_d3skq),
+           SUM(bic_zio_d4skq),
+           SUM(bic_zio_d5skq),
+           SUM(bic_zio_d6skq),
+           SUM(bic_zio_d7skq),
+           CAST(NULL AS NUMERIC), CAST(NULL AS NUMERIC), CAST(NULL AS NUMERIC), CAST(NULL AS NUMERIC),
+           CAST(NULL AS NUMERIC), CAST(NULL AS NUMERIC), CAST(NULL AS NUMERIC)
+    FROM `edp-prod-finstorage.edp_saps4_shared_cnsv.v_bic_azsrp_ds241`
+    WHERE mandt IN ('110', '200')
+    GROUP BY bic_zio_sweek
+
+    UNION ALL
+
+    SELECT 'AZSRP_DS072_VT_S4',
+           bic_zio_sweek,
+           COUNT(*),
+           SUM(b631_s_amount),
+           CAST(NULL AS NUMERIC),
+           CAST(NULL AS NUMERIC), CAST(NULL AS NUMERIC), CAST(NULL AS NUMERIC), CAST(NULL AS NUMERIC),
+           CAST(NULL AS NUMERIC), CAST(NULL AS NUMERIC), CAST(NULL AS NUMERIC), CAST(NULL AS NUMERIC),
+           SUM(bic_zio_d1amt),
+           SUM(bic_zio_d2amt),
+           SUM(bic_zio_d3amt),
+           SUM(bic_zio_d4amt),
+           SUM(bic_zio_d5amt),
+           SUM(bic_zio_d6amt),
+           SUM(bic_zio_d7amt)
+    FROM `edp-prod-finstorage.edp_saps4_shared_cnsv.v_bic_azsrp_ds211`
+    WHERE mandt IN ('110', '200')
+    GROUP BY bic_zio_sweek
+
+    UNION ALL
+
+    SELECT 'AZSRP_DS092_VT_S4',
+           bic_zio_sweek,
+           COUNT(*),
+           CAST(NULL AS NUMERIC),
+           CAST(NULL AS NUMERIC),
+           SUM(bic_zio_skfq),
+           CAST(NULL AS NUMERIC), CAST(NULL AS NUMERIC), CAST(NULL AS NUMERIC), CAST(NULL AS NUMERIC),
+           CAST(NULL AS NUMERIC), CAST(NULL AS NUMERIC), CAST(NULL AS NUMERIC),
+           CAST(NULL AS NUMERIC), CAST(NULL AS NUMERIC), CAST(NULL AS NUMERIC), CAST(NULL AS NUMERIC),
+           CAST(NULL AS NUMERIC), CAST(NULL AS NUMERIC), CAST(NULL AS NUMERIC)
+    FROM `edp-prod-finstorage.edp_saps4_shared_cnsv.v_bic_azsrp_ds231`
+    WHERE mandt IN ('110', '200')
+    GROUP BY bic_zio_sweek
+
+    UNION ALL
+
+    SELECT 'AZSRP_DS031_VT_S4',
+           bic_zio_sweek,
+           COUNT(*),
+           CAST(NULL AS NUMERIC),
+           CAST(NULL AS NUMERIC),
+           SUM(bic_zio_skfq),
+           CAST(NULL AS NUMERIC), CAST(NULL AS NUMERIC), CAST(NULL AS NUMERIC), CAST(NULL AS NUMERIC),
+           CAST(NULL AS NUMERIC), CAST(NULL AS NUMERIC), CAST(NULL AS NUMERIC),
+           CAST(NULL AS NUMERIC), CAST(NULL AS NUMERIC), CAST(NULL AS NUMERIC), CAST(NULL AS NUMERIC),
+           CAST(NULL AS NUMERIC), CAST(NULL AS NUMERIC), CAST(NULL AS NUMERIC)
+    FROM `edp-prod-finstorage.edp_saps4_shared_cnsv.v_bic_azsrp_ds031`
+    WHERE mandt IN ('110', '200')
+    GROUP BY bic_zio_sweek
+),
+tbls AS (
+    SELECT source_table
+    FROM UNNEST(['AZSRP_DS041_VT_S4','AZSRP_DS052_VT_S4','AZSRP_DS112_VT_S4',
+                 'AZSRP_DS072_VT_S4','AZSRP_DS092_VT_S4','AZSRP_DS031_VT_S4']) AS source_table
+),
+weeks AS (
+    SELECT DISTINCT bic_zio_sweek FROM agg
+)
+SELECT t.source_table,
+       w.bic_zio_sweek,
+       COALESCE(a.cnt, 0) AS cnt,
+       a.b631_s_amount,
+       a.bic_zio_amt,
+       a.bic_zio_skfq,
+       a.bic_zio_d1skq, a.bic_zio_d2skq, a.bic_zio_d3skq, a.bic_zio_d4skq,
+       a.bic_zio_d5skq, a.bic_zio_d6skq, a.bic_zio_d7skq,
+       a.bic_zio_d1amt, a.bic_zio_d2amt, a.bic_zio_d3amt, a.bic_zio_d4amt,
+       a.bic_zio_d5amt, a.bic_zio_d6amt, a.bic_zio_d7amt
+FROM tbls t
+CROSS JOIN weeks w
+LEFT JOIN agg a
+       ON a.source_table  = t.source_table
+      AND a.bic_zio_sweek = w.bic_zio_sweek
+WHERE w.bic_zio_sweek = '202650'                      -- single week
+-- WHERE w.bic_zio_sweek BETWEEN '202646' AND '202652'  -- or a range
+-- AND t.source_table = 'AZSRP_DS041_VT_S4'             -- optional: one table only
+ORDER BY t.source_table, w.bic_zio_sweek;
