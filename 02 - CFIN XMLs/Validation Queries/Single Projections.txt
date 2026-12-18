@@ -1,13 +1,4 @@
 Single Projections
-SKF_FORECAST
-select count(*), count(distinct("STRNUM")),sum("_BIC_ZIO_SKFQ_1") AS "_BIC_ZIO_SKFQ_1",
-	 sum("_BIC_ZIO_SKFQ") AS "_BIC_ZIO_SKFQ"  FROM "_SYS_BIC"."CVS_FRIP.Composite.FI/CV_COMP_SKF_FORECAST" ('PLACEHOLDER' = ('$$IP_VERSION$$',
-	 '10_OCT'),
-	 'PLACEHOLDER' = ('$$IP_WEEK_ENDING_TO$$',
-	 '202650'),
-	 'PLACEHOLDER' = ('$$IP_WEEK_ENDING_FROM$$',
-	 '202650')) 
-
 
 RX_BUDGET
 select count(*),count(distinct("STRNUM")),sum("_B631_S_AMOUNT") AS "_B631_S_AMOUNT"
@@ -19,7 +10,185 @@ FROM "_SYS_BIC"."CVS_FRIP.Composite.FI/CV_COMP_FIN_BUDGET_STATIC" ('PLACEHOLDER'
 	 '202650')) 
 
 
-FORECAST_STATIC
+select count(*), count(distinct(strnum)),SUM(b631_s_amount) AS b631_s_amount 
+from edp-prod-finstorage.edp_saps4_shared_cnsv.v_rx_budget
+
+
+
+SKF_BUDGET
+select sum("_BIC_ZIO_SKFQ_NEGATIVE") AS "_BIC_ZIO_SKFQ_NEGATIVE",
+	 sum("_BIC_ZIO_SKFQ") AS "_BIC_ZIO_SKFQ" 
+FROM "_SYS_BIC"."CVS_FRIP.Composite.FI/CV_COMP_SKF_BUDGET_STATIC" ('PLACEHOLDER' = ('$$IP_VERSION$$',
+	 'LEDGER_BUD'),
+	 'PLACEHOLDER' = ('$$IP_WEEK_ENDING_TO$$',
+	 '202650'),
+	 'PLACEHOLDER' = ('$$IP_WEEK_ENDING_FROM$$',
+	 '202650')) 
+
+
+select 
+SUM(bic_zio_skfq_negative),
+  SUM(bic_zio_skfq)
+  from edp-prod-finstorage.edp_saps4_shared_cnsv.v_skf_budget
+
+
+
+FIN_LY
+select sum("_B631_S_AMOUNT_NEGATIVE") AS "_B631_S_AMOUNT_NEGATIVE",
+	 sum("_BIC_ZIO_D1AMT") AS "_BIC_ZIO_D1AMT",
+	 sum("_BIC_ZIO_D2AMT") AS "_BIC_ZIO_D2AMT",
+	 sum("_BIC_ZIO_D3AMT") AS "_BIC_ZIO_D3AMT",
+	 sum("_BIC_ZIO_D4AMT") AS "_BIC_ZIO_D4AMT",
+	 sum("_BIC_ZIO_D5AMT") AS "_BIC_ZIO_D5AMT",
+	 sum("_BIC_ZIO_D6AMT") AS "_BIC_ZIO_D6AMT",
+	 sum("_BIC_ZIO_D7AMT") AS "_BIC_ZIO_D7AMT",
+	 sum("_B631_S_AMOUNT") AS "_B631_S_AMOUNT" 
+FROM "_SYS_BIC"."CVS_FRIP.Composite.FI/CV_COMP_FIN_ACTUAL_STATIC" ('PLACEHOLDER' = ('$$IP_VERSION$$',
+	 'ACT01')) 
+
+select SUM(b631_s_amount) * -1  AS b631_s_amount,
+  SUM(b631_s_amount)	   AS b631_s_amount_negative,
+  SUM(bic_zio_d1amt)       AS bic_zio_d1amt,
+  SUM(bic_zio_d2amt)       AS bic_zio_d2amt,
+  SUM(bic_zio_d3amt)       AS bic_zio_d3amt,
+  SUM(bic_zio_d4amt)       AS bic_zio_d4amt,
+  SUM(bic_zio_d5amt)       AS bic_zio_d5amt,
+  SUM(bic_zio_d6amt)       AS bic_zio_d6amt,
+  SUM(bic_zio_d7amt)       AS bic_zio_d7amt
+from edp-prod-finstorage.edp_saps4_shared_cnsv.v_fin_ly
+
+
+
+SKF_LY
+select sum("_BIC_ZIO_SKFQ_90as1") AS "_BIC_ZIO_SKFQ_90as1",
+	 sum("_BIC_ZIO_D1SKQ") AS "_BIC_ZIO_D1SKQ",
+	 sum("_BIC_ZIO_D2SKQ") AS "_BIC_ZIO_D2SKQ",
+	 sum("_BIC_ZIO_D3SKQ") AS "_BIC_ZIO_D3SKQ",
+	 sum("_BIC_ZIO_D4SKQ") AS "_BIC_ZIO_D4SKQ",
+	 sum("_BIC_ZIO_D5SKQ") AS "_BIC_ZIO_D5SKQ",
+	 sum("_BIC_ZIO_D6SKQ") AS "_BIC_ZIO_D6SKQ",
+	 sum("_BIC_ZIO_D7SKQ") AS "_BIC_ZIO_D7SKQ",
+	 sum("_BIC_ZIO_SKFQ") AS "_BIC_ZIO_SKFQ" 
+FROM "_SYS_BIC"."CVS_FRIP.Composite.FI/CV_COMP_SKF_ACTUAL_STATIC" ('PLACEHOLDER' = ('$$IP_VERSION$$',
+	 'ACT01'),
+	 'PLACEHOLDER' = ('$$IP_WEEK_ENDING_TO$$',
+	 '202650'),
+	 'PLACEHOLDER' = ('$$IP_WEEK_ENDING_FROM$$',
+	 '202650')) 
+
+
+select SUM(bic_zio_skfq) AS bic_zio_skfq_90as1,
+  SUM(bic_zio_d1skq) AS bic_zio_d1skq,
+  SUM(bic_zio_d2skq) AS bic_zio_d2skq,
+  SUM(bic_zio_d3skq) AS bic_zio_d3skq,
+  SUM(bic_zio_d4skq) AS bic_zio_d4skq,
+  SUM(bic_zio_d5skq) AS bic_zio_d5skq,
+  SUM(bic_zio_d6skq) AS bic_zio_d6skq,
+  SUM(bic_zio_d7skq) AS bic_zio_d7skq,
+  SUM(CAL_ZIO_SKFQ_QTY) AS bic_zio_skfq
+FROM edp-prod-finstorage.edp_saps4_shared_cnsv.v_skf_ly
+
+
+
+SKF_FORECAST
+select count(*), count(distinct("STRNUM")),sum("_BIC_ZIO_SKFQ_1") AS "_BIC_ZIO_SKFQ_1",
+	 sum("_BIC_ZIO_SKFQ") AS "_BIC_ZIO_SKFQ"  FROM "_SYS_BIC"."CVS_FRIP.Composite.FI/CV_COMP_SKF_FORECAST" ('PLACEHOLDER' = ('$$IP_VERSION$$',
+	 '10_OCT'),
+	 'PLACEHOLDER' = ('$$IP_WEEK_ENDING_TO$$',
+	 '202650'),
+	 'PLACEHOLDER' = ('$$IP_WEEK_ENDING_FROM$$',
+	 '202650')) 
+
+
+select count(*), count(distinct(strnum)),  SUM(BIC_ZIO_SKFQ_1),
+  SUM(BIC_ZIO_SKFQ) 
+  from `edp-prod-finstorage.edp_saps4_shared_cnsv.v_skf_forecast`
+
+
+
+FIN_FORECAST
+select sum("_B631_S_AMOUNT_NEGATIVE") AS "_B631_S_AMOUNT_NEGATIVE",
+	 sum("_BIC_ZIO_AMT") AS "_BIC_ZIO_AMT",
+	 sum("_B631_S_AMOUNT") AS "_B631_S_AMOUNT" 
+FROM "_SYS_BIC"."CVS_FRIP.Composite.FI/CV_COMP_FIN_FORECAST" ('PLACEHOLDER' = ('$$IP_VERSION$$',
+	 '10_OCT'),
+	 'PLACEHOLDER' = ('$$IP_WEEK_ENDING_TO$$',
+	 '202650'),
+	 'PLACEHOLDER' = ('$$IP_WEEK_ENDING_FROM$$',
+	 '202650')) 
+
+
+select count(*), count(distinct(strnum)) ,  SUM(b631_s_amount_negative) AS b631_s_amount_negative,
+  SUM(bic_zio_amt)            AS bic_zio_amt,
+  SUM(b631_s_amount)          AS b631_s_amount 
+  from edp-prod-finstorage.edp_saps4_shared_cnsv.v_fin_forecast
+
+
+
+FIN_MANUAL_JE
+select count(*),count(distinct("STRNUM")),sum("CAL_FS_SALES") AS "CAL_FS_SALES",
+	 sum("CAL_RX_SALES") AS "CAL_RX_SALES",
+	 sum("KSL_NEGATIVE") AS "KSL_NEGATIVE",
+	 sum("KSL") AS "KSL" 
+FROM "_SYS_BIC"."CVS_FRIP.Composite.FI/CV_COMP_FIN_MANUAL_JE" ('PLACEHOLDER' = ('$$IP_WEEK_ENDING_TO$$',
+	 '202650'),
+	 'PLACEHOLDER' = ('$$IP_WEEK_ENDING_FROM$$',
+	 '202650')) 
+
+
+select count(*), count(distinct(strnum)), 
+SUM(ksl_negative)  ,
+  SUM(ksl) ,
+  SUM(cal_fs_sales),
+  SUM(cal_rx_sales),
+  from `edp-prod-finstorage.edp_saps4_shared_cnsv.v_fin_manual_je`
+
+
+
+FIN_SBT
+select sum("WSL_NEGATIVE") AS "WSL_NEGATIVE",
+	 sum("WSL") AS "WSL" 
+FROM "_SYS_BIC"."CVS_FRIP.Composite.FI/CV_COMP_FIN_SBT" ('PLACEHOLDER' = ('$$IP_WEEK_ENDING_TO$$',
+	 '202650'),
+	 'PLACEHOLDER' = ('$$IP_WEEK_ENDING_FROM$$',
+	 '202650')) 
+
+	
+select count(*),count(distinct(strnum)) ,sum(wsl) 
+	from `edp-prod-finstorage.edp_saps4_shared_cnsv.v_fin_sbt`
+
+
+
+FORECAST_COMBINED
+select "CAL_DATA_CATEGORY2",count(*) as "cnt", count(distinct("STRNUM")),sum("FIN_FCST_AMOUNT") AS "FIN_FCST_AMOUNT",
+	 sum("SKF_FCST_QTY") AS "SKF_FCST_QTY",
+	 sum("SBT") AS "SBT",
+	 sum("SKF_MJE_QTY") AS "SKF_MJE_QTY",
+	 sum("CAL_FS_SALES_MJE") AS "CAL_FS_SALES_MJE",
+	 sum("CAL_RX_SALES_MJE") AS "CAL_RX_SALES_MJE" 
+from "_SYS_BIC"."CVS_FRIP.Composite.FI/CV_COMP_FORECAST_MJE" ('PLACEHOLDER' = ('$$IP_SKF_VERSION$$',
+	 '10_OCT'),
+	 'PLACEHOLDER' = ('$$IP_WEEK_ENDING_TO$$',
+	 '202650'),
+	 'PLACEHOLDER' = ('$$IP_WEEK_ENDING_FROM$$',
+	 '202650'),
+	 'PLACEHOLDER' = ('$$IP_FIN_VERSION$$',
+	 '10_OCT')) 
+	  group by "CAL_DATA_CATEGORY2"
+
+
+select cal_data_category2,count(*) as cnt, count(distinct(strnum)),
+  SUM(fin_fcst_amount) AS fin_fcst_amount,
+  SUM(skf_fcst_qty)              AS skf_fcst_qty,
+  SUM(sbt)                       AS sbt,
+  SUM(skf_mje_qty)               AS skf_mje_qty,
+  SUM(cal_fs_sales_mje)          AS cal_fs_sales_mje,
+  SUM(cal_rx_sales_mje)          AS cal_rx_sales_mje 
+from `edp-prod-finstorage.edp_saps4_shared_cnsv.v_forecast_mje`
+where bic_zio_sweek='202650' group by cal_data_category2,bic_zio_sweek order by bic_zio_sweek
+
+
+MJE_FORECAST_STATIC
 select count(*),count(distinct("STRNUM")), "CAL_DATA_CATEGORY2",
  sum("FIN_FCST_AMOUNT") AS "FIN_FCST_AMOUNT",
 	 sum("SKF_FCST_QTY") AS "SKF_FCST_QTY",
@@ -29,3 +198,14 @@ select count(*),count(distinct("STRNUM")), "CAL_DATA_CATEGORY2",
 	 sum("CAL_RX_SALES_MJE") AS "CAL_RX_SALES_MJE" 
 FROM "_SYS_BIC"."CVS_FRIP.Composite.FI/CV_COMP_FORECAST_MJE_STATIC" 
 group by "CAL_DATA_CATEGORY2" 
+
+
+select cal_data_category2,count(*) as cnt, count(distinct(strnum)),
+  SUM(fin_fcst_amount) AS fin_fcst_amount,
+  SUM(skf_fcst_qty)              AS skf_fcst_qty,
+  SUM(sbt)                       AS sbt,
+  SUM(skf_mje_qty)               AS skf_mje_qty,
+  SUM(cal_fs_sales_mje)          AS cal_fs_sales_mje,
+  SUM(cal_rx_sales_mje)          AS cal_rx_sales_mje 
+from `edp-prod-finstorage.edp_saps4_shared_cnsv.v_forecast_mje_static`
+where bic_zio_sweek='202650' group by cal_data_category2,bic_zio_sweek order by bic_zio_sweek

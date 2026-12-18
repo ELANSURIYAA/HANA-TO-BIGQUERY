@@ -1,0 +1,110 @@
+WITH params AS (
+  SELECT '202650'     AS week_from,
+         '202650'     AS week_to,
+         'LEDGER_BUD' AS bud_version,
+         'ACT01'      AS act_version,
+         '10_OCT'     AS fcst_version
+)
+SELECT 'RX_BUDGET' AS source, '' AS cal_data_category2,
+  COUNT(*) AS cnt, COUNT(DISTINCT strnum) AS count_distinct_strnum,
+  SUM(b631_s_amount) AS b631_s_amount, NULL AS b631_s_amount_negative,
+  NULL AS bic_zio_skfq, NULL AS bic_zio_skfq_negative, NULL AS bic_zio_skfq_1, NULL AS bic_zio_skfq_90as1,
+  NULL AS bic_zio_d1amt, NULL AS bic_zio_d2amt, NULL AS bic_zio_d3amt, NULL AS bic_zio_d4amt,
+  NULL AS bic_zio_d5amt, NULL AS bic_zio_d6amt, NULL AS bic_zio_d7amt,
+  NULL AS bic_zio_d1skq, NULL AS bic_zio_d2skq, NULL AS bic_zio_d3skq, NULL AS bic_zio_d4skq,
+  NULL AS bic_zio_d5skq, NULL AS bic_zio_d6skq, NULL AS bic_zio_d7skq,
+  NULL AS bic_zio_amt,
+  NULL AS cal_fs_sales, NULL AS cal_rx_sales, NULL AS ksl, NULL AS ksl_negative,
+  NULL AS wsl, NULL AS wsl_negative,
+  NULL AS fin_fcst_amount, NULL AS skf_fcst_qty, NULL AS sbt, NULL AS skf_mje_qty,
+  NULL AS cal_fs_sales_mje, NULL AS cal_rx_sales_mje
+FROM `edp-prod-finstorage.edp_saps4_shared_cnsv.v_rx_budget`
+
+UNION ALL
+SELECT 'SKF_BUDGET', '', NULL, NULL,
+  NULL, NULL, SUM(bic_zio_skfq), SUM(bic_zio_skfq_negative), NULL, NULL,
+  NULL, NULL, NULL, NULL, NULL, NULL, NULL,
+  NULL, NULL, NULL, NULL, NULL, NULL, NULL,
+  NULL, NULL, NULL, NULL, NULL, NULL, NULL,
+  NULL, NULL, NULL, NULL, NULL, NULL
+FROM `edp-prod-finstorage.edp_saps4_shared_cnsv.v_skf_budget`
+
+UNION ALL
+SELECT 'FIN_LY', '', NULL, NULL,
+  SUM(b631_s_amount) * -1, SUM(b631_s_amount), NULL, NULL, NULL, NULL,
+  SUM(bic_zio_d1amt), SUM(bic_zio_d2amt), SUM(bic_zio_d3amt), SUM(bic_zio_d4amt),
+  SUM(bic_zio_d5amt), SUM(bic_zio_d6amt), SUM(bic_zio_d7amt),
+  NULL, NULL, NULL, NULL, NULL, NULL, NULL,
+  NULL, NULL, NULL, NULL, NULL, NULL, NULL,
+  NULL, NULL, NULL, NULL, NULL, NULL
+FROM `edp-prod-finstorage.edp_saps4_shared_cnsv.v_fin_ly`
+
+UNION ALL
+SELECT 'SKF_LY', '', NULL, NULL,
+  NULL, NULL, SUM(bic_zio_skfq), NULL, NULL, SUM(bic_zio_skfq_90as1),
+  NULL, NULL, NULL, NULL, NULL, NULL, NULL,
+  SUM(bic_zio_d1skq), SUM(bic_zio_d2skq), SUM(bic_zio_d3skq), SUM(bic_zio_d4skq),
+  SUM(bic_zio_d5skq), SUM(bic_zio_d6skq), SUM(bic_zio_d7skq),
+  NULL, NULL, NULL, NULL, NULL, NULL, NULL,
+  NULL, NULL, NULL, NULL, NULL, NULL
+FROM `edp-prod-finstorage.edp_saps4_shared_cnsv.v_skf_ly`
+
+UNION ALL
+SELECT 'SKF_FORECAST', '', COUNT(*), COUNT(DISTINCT strnum),
+  NULL, NULL, SUM(bic_zio_skfq), NULL, SUM(bic_zio_skfq_1), NULL,
+  NULL, NULL, NULL, NULL, NULL, NULL, NULL,
+  NULL, NULL, NULL, NULL, NULL, NULL, NULL,
+  NULL, NULL, NULL, NULL, NULL, NULL, NULL,
+  NULL, NULL, NULL, NULL, NULL, NULL
+FROM `edp-prod-finstorage.edp_saps4_shared_cnsv.v_skf_forecast`
+
+UNION ALL
+SELECT 'FIN_FORECAST', '', COUNT(*), COUNT(DISTINCT strnum),
+  SUM(b631_s_amount), SUM(b631_s_amount_negative), NULL, NULL, NULL, NULL,
+  NULL, NULL, NULL, NULL, NULL, NULL, NULL,
+  NULL, NULL, NULL, NULL, NULL, NULL, NULL,
+  SUM(bic_zio_amt), NULL, NULL, NULL, NULL, NULL, NULL,
+  NULL, NULL, NULL, NULL, NULL, NULL
+FROM `edp-prod-finstorage.edp_saps4_shared_cnsv.v_fin_forecast`
+
+UNION ALL
+SELECT 'FIN_MANUAL_JE', '', COUNT(*), COUNT(DISTINCT strnum),
+  NULL, NULL, NULL, NULL, NULL, NULL,
+  NULL, NULL, NULL, NULL, NULL, NULL, NULL,
+  NULL, NULL, NULL, NULL, NULL, NULL, NULL,
+  NULL, SUM(cal_fs_sales), SUM(cal_rx_sales), SUM(ksl), SUM(ksl_negative), NULL, NULL,
+  NULL, NULL, NULL, NULL, NULL, NULL
+FROM `edp-prod-finstorage.edp_saps4_shared_cnsv.v_fin_manual_je`
+
+UNION ALL
+SELECT 'FIN_SBT', '', COUNT(*), COUNT(DISTINCT strnum),
+  NULL, NULL, NULL, NULL, NULL, NULL,
+  NULL, NULL, NULL, NULL, NULL, NULL, NULL,
+  NULL, NULL, NULL, NULL, NULL, NULL, NULL,
+  NULL, NULL, NULL, NULL, NULL, SUM(wsl), SUM(wsl_negative),
+  NULL, NULL, NULL, NULL, NULL, NULL
+FROM `edp-prod-finstorage.edp_saps4_shared_cnsv.v_fin_sbt`
+
+UNION ALL
+SELECT 'FORECAST_COMBINED', cal_data_category2, COUNT(*), COUNT(DISTINCT strnum),
+  NULL, NULL, NULL, NULL, NULL, NULL,
+  NULL, NULL, NULL, NULL, NULL, NULL, NULL,
+  NULL, NULL, NULL, NULL, NULL, NULL, NULL,
+  NULL, NULL, NULL, NULL, NULL, NULL, NULL,
+  SUM(fin_fcst_amount), SUM(skf_fcst_qty), SUM(sbt), SUM(skf_mje_qty), SUM(cal_fs_sales_mje), SUM(cal_rx_sales_mje)
+FROM `edp-prod-finstorage.edp_saps4_shared_cnsv.v_forecast_mje`
+WHERE bic_zio_sweek BETWEEN (SELECT week_from FROM params) AND (SELECT week_to FROM params)
+GROUP BY cal_data_category2
+
+UNION ALL
+SELECT 'MJE_FORECAST_STATIC', cal_data_category2, COUNT(*), COUNT(DISTINCT strnum),
+  NULL, NULL, NULL, NULL, NULL, NULL,
+  NULL, NULL, NULL, NULL, NULL, NULL, NULL,
+  NULL, NULL, NULL, NULL, NULL, NULL, NULL,
+  NULL, NULL, NULL, NULL, NULL, NULL, NULL,
+  SUM(fin_fcst_amount), SUM(skf_fcst_qty), SUM(sbt), SUM(skf_mje_qty), SUM(cal_fs_sales_mje), SUM(cal_rx_sales_mje)
+FROM `edp-prod-finstorage.edp_saps4_shared_cnsv.v_forecast_mje_static`
+WHERE bic_zio_sweek BETWEEN (SELECT week_from FROM params) AND (SELECT week_to FROM params)
+GROUP BY cal_data_category2
+
+ORDER BY source, cal_data_category2;
